@@ -1,6 +1,6 @@
 .DS_Store
 node_modules/
 dist/
-capturas/
-/minha-aula/
-/aula-cache/
+screenshots/
+/my-lesson/
+/cache-lesson/

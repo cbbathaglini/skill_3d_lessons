@@ -1,4 +1,4 @@
-import './validar.mjs'
+import './validate.mjs'
 import { build } from 'esbuild'
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 const read = (p) => readFileSync(p, 'utf8')
@@ -31,4 +31,4 @@ const html = read('index.html')
   )
 mkdirSync('dist', { recursive: true })
 writeFileSync('dist/index.html', html)
-console.log('Abra dist/index.html')
+console.log('Open dist/index.html')

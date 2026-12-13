@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 import { readFileSync, mkdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
-const data = JSON.parse(readFileSync('tema.json', 'utf8')),
+const data = JSON.parse(readFileSync('lesson.json', 'utf8')),
   url = pathToFileURL('dist/index.html').href
 const browser = await chromium
   .launch({ args: ['--enable-unsafe-swiftshader'] })
@@ -13,7 +13,7 @@ const browser = await chromium
     }),
   )
 const errors = []
-mkdirSync('capturas', { recursive: true })
+mkdirSync('screenshots', { recursive: true })
 try {
   const page = await browser.newPage({ offline: true, reducedMotion: 'reduce' })
   page.setDefaultTimeout(4500)
@@ -24,7 +24,7 @@ try {
   const click = (sel) => page.locator(sel).click()
   const shot = async (name) => {
     await page.waitForTimeout(180)
-    await page.screenshot({ path: 'capturas/' + name + '.png', fullPage: true })
+    await page.screenshot({ path: 'screenshots/' + name + '.png', fullPage: true })
   }
   const seek = async (value) =>
     page.locator('input').evaluate((el, v) => {
@@ -42,12 +42,12 @@ try {
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height })
-    await shot('inicio-' + width)
+    await shot('start-' + width)
     assert(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
-      'Rolagem horizontal em ' + width,
+      'Horizontal overflow at ' + width,
     )
   }
   await click('#play')
@@ -77,7 +77,7 @@ try {
   )
   await click('#focus')
   await seek(460)
-  await shot('foco')
+  await shot('focus')
   await click('#reset')
   await page.keyboard.press('ArrowRight')
   await page.keyboard.press('ArrowLeft')
@@ -91,7 +91,7 @@ try {
     for (const [j, s] of l.steps.entries()) {
       assert.equal(await page.textContent('#heading'), s.title)
       await seek(450)
-      if (i === 0 && j === 0) await shot('movimento')
+      if (i === 0 && j === 0) await shot('motion')
       if (s.variant) {
         await click('#experiment button:last-child')
         assert.equal(
@@ -99,7 +99,7 @@ try {
           s.variant.event ?? s.event,
         )
         await seek(900)
-        await shot('variante-' + i + '-' + j)
+        await shot('variant-' + i + '-' + j)
         await click('#experiment button:first-child')
         assert.equal(await page.textContent('#event'), s.event)
       }
@@ -110,7 +110,7 @@ try {
     await click('#quiz')
     const wrong = (l.quiz.answer + 1) % l.quiz.options.length
     await click('#content div button:nth-child(' + (wrong + 1) + ')')
-    assert((await page.innerText('dialog')).includes('Reveja'))
+    assert((await page.innerText('dialog')).includes('Try again'))
     await click('#content > button:first-of-type')
     assert.equal(
       await page.textContent('#heading'),
@@ -138,7 +138,7 @@ try {
   )
   assert.deepEqual(errors, [])
   console.log(
-    'Navegação, variações, treino e leitura offline OK. Confira as imagens em capturas/.',
+    'Navigation, variants, quiz and offline reading passed. See screenshots/.',
   )
 } finally {
   await browser.close()

@@ -1,36 +1,39 @@
 ---
 name: 3d-lesson
-description: Crie uma aula animada interativa em 3D a partir de um tema ou material de estudo. Use para simuladores didáticos em escritório isométrico com personagens ou placa com robôs, cenas guiadas, experimentos e treino em HTML offline.
+description: Turn a topic or study material into an interactive 3D lesson with animated scenes, hands-on experiments and a quiz. Use for guided simulations in an isometric office or on a circuit board. Deliver a standalone offline HTML file and editable source code.
 metadata: {"openclaw":{"emoji":"🎓","requires":{"bins":["node","npm"]}}}
 ---
 
 # 3D Lesson
 
-Transforme o assunto em uma história que o aluno possa interromper, manipular e explicar. Entregue o **simulador funcional** e o projeto editável. Quando o pedido se limitar a roteiro ou planejamento, respeite esse limite.
+Build a working simulation that learners can pause, explore and explain. Deliver the **offline HTML file** and **editable project** unless the user asks only for a plan or script.
 
-## Do tema à cena
+## Turn the topic into a scene
 
-1. Se receber só o tema, assuma público iniciante, português brasileiro e uma aula curta com uma dúvida concreta. Para temas amplos, delimite o recorte, divida os objetivos em aulas e mantenha o mesmo caso. Informe o recorte ao entregar. Pergunte apenas se uma ambiguidade material impedir a escolha.
-2. Identifique o conceito, a confusão provável e a evidência que resolve a dúvida. Confira afirmações técnicas, normativas ou atuais nas fontes fornecidas ou em referências primárias. Registre edição e seção quando relevantes. Diferencie regra real, hipótese do modelo e exemplo fictício. Não invente prova, autoria ou referência.
-3. Respeite o cenário solicitado. Prefira **office** para pessoas, decisões, aprovações e passagem de documentos. Prefira **board** para componentes, mensagens, filas e disputas por recursos. Em dúvida, use escritório. Se a representação puder induzir um erro, adapte a geometria e o movimento ao fenômeno.
-4. Escreva três passos por aula. Primeiro mostre um problema e peça uma previsão. Depois encene a operação que explica o resultado. Por último mude uma condição, mantendo as demais, para o aluno testar sua previsão. Termine com uma questão de transferência para um caso novo, correção fundamentada e retorno ao passo relevante.
-5. Descreva cada passo por agente, ação, objeto, estado anterior e consequência observável. Dê falas curtas aos personagens. Use o painel para explicar a causa e a dica para desfazer a confusão. Sem ler o painel, deve ser possível perceber o que mudou.
+1. Use English by default for the entire lesson, including the interface, accessibility labels, feedback and reading mode. If the user requests another language, adapt those strings, the document language and relevant test expectations together.
+2. When given only a topic, assume a beginner audience and focus on one concrete question. For a broad topic, choose a clear scope, split the objectives across lessons and follow one case throughout. State the scope when delivering the lesson. Ask for clarification only when an ambiguity would materially change the result.
+3. Identify a likely misconception and the observation that will resolve it. Check technical, regulatory or time-sensitive claims against the supplied material or primary sources. Include editions and sections when relevant. Distinguish established facts, modeling assumptions and fictional events. Never invent citations, exam questions attributed to a real institution or author credits.
+4. Honor the requested setting. Choose `office` for decisions, approvals and document handoffs. Choose `board` for components, messages, queues and competition for resources. When either setting fits, start with the office. Change the geometry or motion if the analogy could mislead learners.
+5. Write three steps per lesson. Pose a problem and invite a prediction, show the operation that explains the result, then let the learner change one condition while holding the others fixed. End with a question that applies the rule to a new case. Explain the answer and link back to the relevant step.
+6. Specify who acts, what moves, the starting state and the visible consequence. Give each speaker a short line. Use the lesson panel to explain the cause and the tip to address the misconception. The learner should be able to spot the change even with the panel hidden.
 
-## Construção
+## Create the project
 
-O agente escreve o roteiro. O gerador local cria o projeto com um exemplo de filas e pilhas. Ele não consulta modelos, serviços ou chaves. Use Node.js 20+ e npm. Resolva `{baseDir}` como a pasta deste SKILL.md. Escolha uma pasta de saída nova no projeto do usuário, fora da skill.
+Use Node.js 20 or later and npm. Resolve `{baseDir}` to the directory containing this file. Pick a new output folder in the user's workspace outside the skill. When revising an existing project, edit that copy and preserve the user's work.
 
 ```sh
-node "{baseDir}/scripts/criar.mjs" "./3d-lesson"
-cd "./3d-lesson"
+node "{baseDir}/scripts/create.mjs" ./my-lesson
+cd ./my-lesson
 npm ci --ignore-scripts --no-audit --no-fund
 ```
 
-A instalação usa o registro npm ou o cache local. Leia [o contrato de cenas](references/cenas.md) e o exemplo na cópia de `tema.json`. **Substitua integralmente o exemplo** pelo roteiro do tema solicitado, inclusive elenco, fontes, limites, exercício e alternativas. Para revisões, edite a cópia existente e preserve o conteúdo que o usuário quer manter.
+The script copies a starter project. It does not call an AI service or require API keys. Dependency installation uses the npm registry or the local cache.
 
-Use pelo menos uma comparação acionável quando fizer sentido. Faça a escolha alterar a cena e a explicação. Para cálculos, caminhos simultâneos, mapas de níveis ou objetos específicos, implemente a lógica necessária na cópia do projeto. Uma troca de rótulos que conserva o mesmo efeito visual é insuficiente.
+Read the [scene guide](references/scenes.md) and the generated `lesson.json`. **Replace the entire sample** with a script for the requested topic, including the cast, sources, assumptions, quiz and answer choices.
 
-## Verificação e entrega
+Where appropriate, let the learner compare two outcomes. Make the choice change both the scene and its explanation. Implement any calculations, concurrent paths, level maps or subject-specific objects in the project copy. Check that the movement itself illustrates the rule.
+
+## Verify and deliver
 
 ```sh
 npm test
@@ -38,8 +41,8 @@ npm run build
 npm run preview
 ```
 
-O último comando testa o arquivo local com Playwright em Chromium ou Chrome instalado e salva capturas. Caso ambos faltem, use outro navegador disponível ou, se puder instalar o navegador de teste, execute `npx playwright install chromium` no projeto e repita. Informe limitações reais.
+The preview command uses Playwright to test the local file in Chromium or Chrome and save screenshots. If neither browser is available, use another available browser for manual checks or run `npx playwright install chromium` when installation is permitted. Report any gaps in testing.
 
-- Examine início, meio e fim da ação, a variação e o celular. Corrija peças ocultas, textos cortados, colisões e rótulos ilegíveis. Confira também rotação, foco, pausa, retorno e arraste do tempo. Compare a sequência com a fonte e resolva a questão de forma independente.
-- Abra `dist/index.html` via arquivo local sem servidor. O HTML deve conter dependências, fonte e avisos de licença, com leitura acessível se WebGL falhar.
-- Entregue o caminho do HTML e das fontes editáveis, um exemplo de interação e o que foi verificado. Se compactar, exclua `node_modules`. Publique somente quando solicitado.
+- Inspect the beginning, middle and end of the action, the alternate outcome and the mobile view. Correct clipping, collisions, hidden objects and unreadable labels. Test rotation, focus, pause, replay and timeline scrubbing. Check the sequence against the source and solve the quiz independently.
+- Open `dist/index.html` directly without a server. Keep dependencies, the font and license notices inside the HTML. Verify that reading mode still works when WebGL is unavailable.
+- Share the HTML and project paths, one interaction to try and the verification results. Exclude `node_modules` from archives. Publish only when asked.

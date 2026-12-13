@@ -1,67 +1,69 @@
 # 3D Lesson
 
-Crie uma aula interativa em 3D a partir de um tema ou material de estudo. A skill orienta o agente a escrever o roteiro, montar a cena e entregar um projeto editável e um **HTML que abre offline**, sem servidor.
+Turn a topic or study guide into an interactive 3D lesson. The skill guides an AI agent through writing a script, building an animated scene and testing it in a browser. The result is an editable project and a **single HTML file that works offline**.
 
-![Aula sobre filas e pilhas com três personagens e fichas de atendimento em um escritório 3D](docs/images/filas-e-pilhas.png)
+![Three characters at a service desk showing how tickets join a queue](docs/images/queues-and-stacks.png)
 
-## Como usar com um agente
+## Use the skill
 
-Copie a pasta [`3d-lesson`](3d-lesson/) para o diretório de skills do seu agente. No Codex, o caminho padrão é `~/.codex/skills/3d-lesson`. Mantenha o [SKILL.md](3d-lesson/SKILL.md), os scripts, as referências e os arquivos do modelo juntos.
+Copy the entire [`3d-lesson` folder](3d-lesson/) into your agent’s skills directory. For Codex, the default location is `~/.codex/skills/3d-lesson`. Keep [SKILL.md](3d-lesson/SKILL.md), the scripts, the references and the template together.
 
-Em uma nova conversa, informe o tema. Se quiser, especifique o público, o cenário e a pergunta que a turma deve conseguir responder.
+In a new conversation, give the agent a topic. You can also specify the audience, setting and question you want learners to answer.
 
-> Use $3d-lesson para explicar filas e pilhas em um escritório de atendimento. Mostre as mesmas três fichas e deixe o aluno escolher qual regra usar para chamar a próxima pessoa.
+> Use $3d-lesson to teach queues and stacks at a service desk. Keep the same three tickets and let learners choose the rule for calling the next customer.
 
-Cada aula tem três passos guiados e uma questão comentada. O aluno pode girar a câmera, aproximar a ação, pausar, voltar no tempo e testar outra decisão. Se o navegador não oferecer WebGL, a aula continua disponível em modo de leitura.
+English is the default language. To use another language, include it in your request.
 
-## Exemplos
+Each lesson has three guided steps and a quiz with feedback. Learners can rotate the scene, follow an object, pause, scrub through time and compare outcomes. Reading mode keeps the lesson available when WebGL is unavailable.
 
-### Filas e pilhas
+## Examples
 
-As fichas chegam na ordem A, B e C. Na fila, A sai primeiro. Ao escolher **Pilha · LIFO**, o aluno vê C sair do topo e B ficar à vista. [Ver o roteiro do escritório](3d-lesson/assets/modelo/tema.json).
+### Queues and stacks
 
-![No terceiro passo, a ficha C chega a Bia e as fichas A e B continuam empilhadas](docs/images/pilha-lifo.png)
+Tickets arrive in order A, B, C. A leaves the queue first. Switch to **Stack · LIFO** in step 3 to see C leave the top of the stack, revealing B. [Explore the office script](3d-lesson/assets/template/lesson.json).
 
-### Memória cache
+![Bia receives ticket C while tickets A and B remain stacked on the counter](docs/images/stack-lifo.png)
 
-A CPU pede o bloco A. Se a cache guarda A, ela responde diretamente. Se guarda B, a resposta precisa passar da RAM pela cache até chegar à CPU. O exemplo usa uma cache de uma única linha. [Ver o roteiro da placa](3d-lesson/references/placa.json).
+### Cache memory
 
-![Placa com robôs representando CPU, cache e RAM durante uma falta na cache](docs/images/memoria-cache.png)
+The CPU requests block A. When the cache holds A, it can respond directly. Change the cached block to B and watch the data travel from RAM through the cache to the CPU. This example uses a single cache line. [Explore the circuit board script](3d-lesson/references/board.json).
+
+![Three robots represent the CPU, cache and RAM during a cache miss](docs/images/cache-memory.png)
 
 <details>
-<summary>Ver a aula de memória cache no celular</summary>
+<summary>See the mobile layout</summary>
 
-<img src="docs/images/cache-celular.png" width="390" alt="Tela estreita com a placa 3D acima dos controles e do painel da aula">
+<img src="docs/images/cache-mobile.png" width="390" alt="The circuit board above the playback controls and guided lesson on a narrow screen">
 
 </details>
 
-## Executar os exemplos localmente
+## Run the examples locally
 
-Use **Node.js 20 ou superior** e **npm**. Na raiz deste repositório, crie uma pasta nova para o exemplo de filas e pilhas.
+Use **Node.js 20 or later** and **npm**. From the repository root, create a new project for the queues and stacks example.
 
 ```sh
-node 3d-lesson/scripts/criar.mjs ./minha-aula
-cd minha-aula
+node 3d-lesson/scripts/create.mjs ./my-lesson
+cd my-lesson
 npm ci --ignore-scripts --no-audit --no-fund
 npm test
 npm run build
 ```
 
-Abra `minha-aula/dist/index.html` no navegador. A instalação inicial das dependências precisa de internet ou de um cache npm já preenchido. Depois da compilação, basta compartilhar o HTML.
+Open `dist/index.html` in the project folder. Installing dependencies requires internet access or a populated npm cache. Once the build finishes, the HTML file contains everything needed to view and share the lesson.
 
-Para reproduzir o exemplo de memória cache em outra pasta, volte à raiz do repositório e execute os comandos abaixo.
+To build the cache memory example in a separate folder, return to the repository root and run the following commands.
 
 ```sh
-node 3d-lesson/scripts/criar.mjs ./aula-cache
-cp 3d-lesson/references/placa.json ./aula-cache/tema.json
-cd aula-cache
+node 3d-lesson/scripts/create.mjs ./cache-lesson
+cp 3d-lesson/references/board.json ./cache-lesson/lesson.json
+cd cache-lesson
 npm ci --ignore-scripts --no-audit --no-fund
 npm test
 npm run build
 ```
 
-### Criar outro tema e conferir o resultado
+## Adapt a lesson and test it
 
-O script `criar.mjs` copia o modelo inicial. O agente escreve o novo conteúdo em `tema.json` e adapta o código da cena quando a explicação exige outros objetos ou movimentos. Para editar manualmente, consulte o [guia de cenas](3d-lesson/references/cenas.md).
+The `create.mjs` script copies the starter project. The agent writes your new content in `lesson.json` and adapts the scene code when the topic calls for different objects or movements. For manual edits, see the [scene guide](3d-lesson/references/scenes.md).
 
-Na pasta da aula, execute `npm test` e `npm run build` após cada mudança. Com Chrome ou Chromium disponível, `npm run preview` testa o HTML offline com Playwright e salva imagens em `capturas/`. Se faltar um navegador compatível, instale o Chromium com `npx playwright install chromium`.
+Run `npm test` and `npm run build` in the lesson folder after editing. With Chrome or Chromium installed, `npm run preview` uses Playwright to test the offline HTML and save images in `screenshots/`. If you need a compatible browser, run `npx playwright install chromium` in the lesson folder.

@@ -6,14 +6,14 @@ const colors = ['#047e74', '#de6926', '#7057c8'],
   wood = '#e7ae72',
   gold = '#ffb437'
 const PI = Math.PI
-export function mundo(host, theme, inspect) {
+export function createWorld(host, theme, inspect) {
   const office = theme.world === 'office'
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true })
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio))
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFSoftShadowMap
   const canvas = renderer.domElement
-  canvas.setAttribute('aria-label', 'Diorama 3D. Arraste para girar.')
+  canvas.setAttribute('aria-label', '3D scene. Drag to rotate.')
   host.prepend(canvas)
   const scene = new T.Scene(),
     cam = new T.OrthographicCamera(-8, 8, 6, -6, 0.1, 100)
