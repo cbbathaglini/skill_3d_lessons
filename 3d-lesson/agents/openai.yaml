@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Lesson"
+  short_description: "Crie aulas interativas em dioramas 3D a partir de um tema"
+  default_prompt: "Use $3d-lesson para criar uma aula interativa sobre filas e pilhas."

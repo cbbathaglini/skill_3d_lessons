@@ -1,0 +1,93 @@
+{
+  "title": "Filas e pilhas",
+  "world": "office",
+  "stations": [
+    {
+      "name": "Lia",
+      "role": "Recepção",
+      "info": "Registra cada ficha na ordem em que o pedido chega."
+    },
+    {
+      "name": "Caio",
+      "role": "Triagem",
+      "info": "Organiza as fichas conforme a regra escolhida."
+    },
+    {
+      "name": "Bia",
+      "role": "Atendimento",
+      "info": "Retira uma ficha de cada vez para chamar a próxima pessoa."
+    }
+  ],
+  "model": "Caso fictício. A, B e C são fichas que chegam nessa ordem, sem desistências nem prioridades. O deslocamento das fichas indica uma operação lógica. A duração da cena é ilustrativa.",
+  "sources": [
+    "NIST • Dictionary of Algorithms and Data Structures • Queue • https://xlinux.nist.gov/dads/HTML/queue.html",
+    "NIST • Dictionary of Algorithms and Data Structures • Stack • https://xlinux.nist.gov/dads/HTML/stack.html"
+  ],
+  "lessons": [
+    {
+      "title": "Quem será chamado primeiro?",
+      "steps": [
+        {
+          "title": "A ficha C acaba de chegar",
+          "text": "Lia já registrou A e B. Agora chega C. Observe onde Caio coloca a nova ficha no balcão e tente prever qual delas Bia vai retirar.",
+          "tip": "Leia as fichas da esquerda para a direita na vista inicial. A é a mais antiga.",
+          "speaker": 0,
+          "line": "Tenho mais um pedido. Em que ponta entra a ficha C?",
+          "from": 0,
+          "to": 3,
+          "token": "C",
+          "before": ["A", "B"],
+          "after": ["A", "B", "C"],
+          "event": "C entra no fim da fila",
+          "detail": "A operação de inserir no fim de uma fila é chamada de enqueue. A ordem de chegada continua visível depois da inserção."
+        },
+        {
+          "title": "Bia chama a ficha A",
+          "text": "Na fila, a retirada acontece pela frente. A entrou primeiro e sai primeiro. Esse é o princípio FIFO, do inglês first in, first out.",
+          "tip": "O fim recebe novos pedidos. A frente libera o mais antigo.",
+          "speaker": 2,
+          "line": "Vou chamar A. B passa a ser a primeira da fila.",
+          "from": 3,
+          "to": 2,
+          "token": "A",
+          "before": ["A", "B", "C"],
+          "after": ["B", "C"],
+          "event": "A sai pela frente",
+          "detail": "Após a retirada de A, uma nova ficha D entraria depois de C. A ordem passaria a ser B, C e D."
+        },
+        {
+          "title": "E se a regra mudar?",
+          "text": "Volte ao instante com as três fichas. Compare a primeira retirada nos dois métodos. A ordem de chegada permanece a mesma.",
+          "tip": "Mude a regra em “Experimente” e observe qual ficha chega a Bia.",
+          "speaker": 1,
+          "line": "Na fila, retiro a mais antiga.",
+          "from": 3,
+          "to": 2,
+          "token": "A",
+          "before": ["A", "B", "C"],
+          "after": ["B", "C"],
+          "event": "Fila • sai A",
+          "detail": "Depois de duas retiradas, a fila deixa C e a pilha deixa A. Em ambos os casos, B sai em segundo lugar.",
+          "choice": "Fila · FIFO",
+          "variant": {
+            "choice": "Pilha · LIFO",
+            "layout": "stack",
+            "token": "C",
+            "after": ["A", "B"],
+            "line": "Na pilha, retiro a última ficha colocada no topo.",
+            "event": "Pilha • sai C",
+            "text": "Na pilha, a última ficha a entrar é a primeira a sair. É o princípio LIFO, do inglês last in, first out. C deixa o topo e revela B.",
+            "tip": "O topo é usado tanto na inserção quanto na retirada."
+          }
+        }
+      ],
+      "quiz": {
+        "ask": "A recepção registra D, E e F nessa ordem. Qual ficha sai primeiro de uma pilha?",
+        "options": ["D", "E", "F"],
+        "answer": 2,
+        "why": "F ocupa o topo da pilha. D sairia primeiro se a regra fosse FIFO.",
+        "review": 2
+      }
+    }
+  ]
+}
