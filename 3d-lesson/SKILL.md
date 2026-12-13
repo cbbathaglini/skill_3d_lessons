@@ -1,6 +1,6 @@
 ---
 name: 3d-lesson
-description: Turn a topic or study material into an interactive 3D lesson with animated scenes, hands-on experiments and a quiz. Use for guided simulations in an isometric office or on a circuit board. Deliver a standalone offline HTML file and editable source code.
+description: Turn a topic or study material into an interactive 3D lesson with animated scenes, hands-on experiments and a quiz. Use for guided simulations on a circuit board, at a service desk or in a full office with eight animated characters. Deliver a standalone offline HTML file and editable source code.
 metadata: {"openclaw":{"emoji":"🎓","requires":{"bins":["node","npm"]}}}
 ---
 
@@ -8,13 +8,19 @@ metadata: {"openclaw":{"emoji":"🎓","requires":{"bins":["node","npm"]}}}
 
 Build a working simulation that learners can pause, explore and explain. Deliver the **offline HTML file** and **editable project** unless the user asks only for a plan or script.
 
+## Scheduled Pix · Full office example
+
+![Nuvia Tech’s eight-person team follows a requirement from the first message to a meeting](https://raw.githubusercontent.com/cbbathaglini/skill_3d_lessons/main/docs/images/scheduled-pix.gif)
+
+[View the example and download the offline lesson](https://github.com/cbbathaglini/skill_3d_lessons#scheduled-pix). The preview is optional. The skill includes all the source files needed to build the office locally.
+
 ## Turn the topic into a scene
 
 1. Use English by default for the entire lesson, including the interface, accessibility labels, feedback and reading mode. If the user requests another language, adapt those strings, the document language and relevant test expectations together.
 2. When given only a topic, assume a beginner audience and focus on one concrete question. For a broad topic, choose a clear scope, split the objectives across lessons and follow one case throughout. State the scope when delivering the lesson. Ask for clarification only when an ambiguity would materially change the result.
 3. Identify a likely misconception and the observation that will resolve it. Check technical, regulatory or time-sensitive claims against the supplied material or primary sources. Include editions and sections when relevant. Distinguish established facts, modeling assumptions and fictional events. Never invent citations, exam questions attributed to a real institution or author credits.
 4. Honor the requested setting. Choose `office` for decisions, approvals and document handoffs. Choose `board` for components, messages, queues and competition for resources. When either setting fits, start with the office. Change the geometry or motion if the analogy could mislead learners.
-5. Write three steps per lesson. Pose a problem and invite a prediction, show the operation that explains the result, then let the learner change one condition while holding the others fixed. End with a question that applies the rule to a new case. Explain the answer and link back to the relevant step.
+5. For the standard template, write three steps per lesson. Pose a problem and invite a prediction, show the operation that explains the result, then let the learner change one condition while holding the others fixed. End with a question that applies the rule to a new case. Explain the answer and link back to the relevant step.
 6. Specify who acts, what moves, the starting state and the visible consequence. Give each speaker a short line. Use the lesson panel to explain the cause and the tip to address the misconception. The learner should be able to spot the change even with the panel hidden.
 
 ## Create the project
@@ -27,9 +33,12 @@ cd ./my-lesson
 npm ci --ignore-scripts --no-audit --no-fund
 ```
 
+For the full office, append `--team-office` to the first command. Choose it when the user requests Scheduled Pix or needs a team moving between rooms, a handoff and a meeting. This example follows a ten-scene script instead of the standard three-step structure.
+
 The script copies a starter project. It does not call an AI service or require API keys. Dependency installation uses the npm registry or the local cache.
 
-Read the [scene guide](references/scenes.md) and the generated `lesson.json`. **Replace the entire sample** with a script for the requested topic, including the cast, sources, assumptions, quiz and answer choices.
+- **Standard project** — Read the [scene guide](references/scenes.md) and the generated `lesson.json`. For a new topic, replace the entire sample, including the cast, sources, assumptions, quiz and answer choices.
+- **Full office** — Read the [team office guide](references/team-office.md). For the original example, build it as supplied. When adapting it, synchronize `story.json`, on-screen messages, actor movements, camera cues and quiz logic.
 
 Where appropriate, let the learner compare two outcomes. Make the choice change both the scene and its explanation. Implement any calculations, concurrent paths, level maps or subject-specific objects in the project copy. Check that the movement itself illustrates the rule.
 

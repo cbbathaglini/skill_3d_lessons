@@ -1,12 +1,18 @@
 import { cpSync, mkdirSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-if (process.argv.length !== 3) throw Error('Usage: node create.mjs NEW_DIRECTORY')
-const dir = resolve(process.argv[2])
+const [output, mode] = process.argv.slice(2)
+if (!output || process.argv.length > 4 || (mode && mode !== '--team-office')) {
+  throw Error('Usage: node create.mjs NEW_DIRECTORY [--team-office]')
+}
+const dir = resolve(output)
+const assets = fileURLToPath(new URL('../assets/', import.meta.url))
+const options = { recursive: true, force: false, errorOnExist: true }
 mkdirSync(dir)
-cpSync(fileURLToPath(new URL('../assets/template/', import.meta.url)), dir, {
-  recursive: true,
-  force: false,
-  errorOnExist: true,
-})
+cpSync(join(assets, mode ? 'team-office' : 'template'), dir, options)
+if (mode) {
+  for (const file of ['package.json', 'package-lock.json', 'build.mjs']) {
+    cpSync(join(assets, 'template', file), join(dir, file), options)
+  }
+}
 console.log('Project created in', dir)
