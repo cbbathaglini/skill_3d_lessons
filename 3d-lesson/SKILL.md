@@ -1,12 +1,22 @@
 ---
 name: 3d-lesson
-description: Turn a topic or study material into an interactive 3D lesson with animated scenes, hands-on experiments and a quiz. Use for guided simulations on a circuit board, at a service desk or in a full office with eight animated characters. Deliver a standalone offline HTML file and editable source code.
+description: Turn a topic or study material into an interactive 3D lesson with animated scenes, hands-on experiments and a quiz. Use for guided simulations in a working café, on a circuit board, at a service desk or in a full office with eight animated characters. Deliver a standalone offline HTML file and editable source code.
 metadata: {"openclaw":{"emoji":"🎓","requires":{"bins":["node","npm"]}}}
 ---
 
 # 3D Lesson
 
 Build a working simulation that learners can pause, explore and explain. Deliver the **offline HTML file** and **editable project** unless the user asks only for a plan or script.
+
+## Café Sol · Interactive café in Brazilian Portuguese
+
+![Camila orders an espresso and the Café Sol team works through a queue](https://raw.githubusercontent.com/cbbathaglini/skill_3d_lessons/main/docs/images/cafe-sol.gif)
+
+[Read the original prompt](https://github.com/cbbathaglini/skill_3d_lessons/blob/main/3d-lesson/assets/cafe-sol/PROMPT.md) · [Download the generated HTML](https://github.com/cbbathaglini/skill_3d_lessons/raw/refs/heads/main/docs/examples/cafe-sol.html) · [Build from source](https://github.com/cbbathaglini/skill_3d_lessons#cafe-sol)
+
+> Use $3d-lesson to run the Café Sol example with --cafe-sol. Keep it in Brazilian Portuguese and give me the offline HTML and editable project.
+
+In scene 9, compare a second cashier, extra pickup staff and a second espresso machine. All three runs start from the same queue. The skill includes the source, simulation, quiz and original brief.
 
 ## Scheduled Pix · Full office example
 
@@ -33,11 +43,14 @@ cd ./my-lesson
 npm ci --ignore-scripts --no-audit --no-fund
 ```
 
+For Café Sol, append `--cafe-sol` to the first command. Build the supplied example in Brazilian Portuguese unless the user requests a translation. Choose this example for a multi-stage service process with queues and measured throughput.
+
 For the full office, append `--team-office` to the first command. Choose it when the user requests Scheduled Pix or needs a team moving between rooms, a handoff and a meeting. This example follows a ten-scene script instead of the standard three-step structure.
 
 The script copies a starter project. It does not call an AI service or require API keys. Dependency installation uses the npm registry or the local cache.
 
 - **Standard project** — Read the [scene guide](references/scenes.md) and the generated `lesson.json`. For a new topic, replace the entire sample, including the cast, sources, assumptions, quiz and answer choices.
+- **Café Sol** — Keep the original example intact when asked to run it. For adaptations, edit `story.json`, `simulation/engine.js`, `simulation/movement.js`, `world/cafe.js` and the matching tests together. Treat `PROMPT.md` as a historical example of the design brief.
 - **Full office** — Read the [team office guide](references/team-office.md). For the original example, build it as supplied. When adapting it, synchronize `story.json`, on-screen messages, actor movements, camera cues and quiz logic.
 
 Where appropriate, let the learner compare two outcomes. Make the choice change both the scene and its explanation. Implement any calculations, concurrent paths, level maps or subject-specific objects in the project copy. Check that the movement itself illustrates the rule.
